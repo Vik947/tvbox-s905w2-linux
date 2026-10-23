@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Português](../README.pt-BR.md) · [Русский](../README.ru.md) · [简体中文](../README.zh-CN.md) · [AI prompt](AI-PROMPT.md)
 
-This is the engineering account and a staged research workflow. It does not contain a complete installation kit. The public W1 source-fix package is linked below; the full downstream DTB, clock provider and board installer are not included. Do not substitute guessed files or generic flash commands.
+This is the engineering account and a staged research workflow. Selected [source fixes, clock-provider code and board DTS](FIXES.md) are included, but this is not a complete installation kit. Firmware, prebuilt modules and an eMMC installer are not supplied. Do not substitute guessed files or generic flash commands.
 
 ## 1. The target and the starting point
 
@@ -139,4 +139,4 @@ Share redacted logs. Keep SSIDs, MAC addresses, serial numbers, credentials, pri
 - [devmfc discussion #269](https://github.com/devmfc/debian-on-amlogic/discussions/269): integration account and validation checklist.
 - [Pinned reproduction package](https://github.com/leandroxse/w1-aml/tree/873f93650420a6b65b5f8e881179cf945fb7f64c/contributions/w1): isolated W1 patches and host checks.
 
-Check the original pages for current status and their own licenses. Maintainer acceptance, a full downstream build and isolated hardware validation are different milestones. This repository shares documentation; it does not imply that every component described above is supplied here.
+Check the original pages for current status and their own licenses. Maintainer acceptance, a full downstream build and isolated hardware validation are different milestones. See the [source inventory and build guide](FIXES.md) for supplied components and the [validation record](VALIDATION.md) for current check boundaries.

@@ -14,13 +14,17 @@
 
 ---
 
+## Quero fazer isso na minha TV box. Por onde começo?
+
+**Outra TV box, stick ou modelo? O ponto de partida é o seu aparelho.** Copie o [prompt de pesquisa para outros dispositivos](docs/AI-OTHER-DEVICE.md) e peça resposta em português. A IA pergunta seu modelo e objetivo, cruza projetos no GitHub com fóruns e relatos de falha, verifica recuperação e monta um passo a passo didático com você. Se não houver caminho comprovado, ela deve dizer isso.
+
 ## De TV box Android a servidor Debian
 
 Este projeto documenta como uma Aquário STV-3000 Plus virou um pequeno servidor Debian: Wi-Fi W1 funcional, boot direto pela eMMC, escala de frequência da CPU e mecanismos de recuperação.
 
 **Comece aqui:** [Processo completo, em inglês](docs/PROCESS.md) · [Prompt separado para IA](docs/AI-PROMPT.md) · [Contribuições publicadas](README.md#published-contributions)
 
-> **Escopo:** estudo técnico e fluxo guiado. Não é distribuição Linux nem instalador universal. Não distribuímos imagem de disco pronta, firmware, credenciais ou backups privados. A integração completa da placa não está empacotada neste repositório.
+> **Escopo:** estudo técnico e fluxo guiado. Não é distribuição Linux nem instalador universal. Não distribuímos imagem de disco pronta, firmware, credenciais ou backups privados. Incluímos fontes selecionados da integração; não é um kit completo de boot.
 
 ## O que conseguimos
 
@@ -69,7 +73,7 @@ São experimentais. Um teste atingiu 80 °C em dois minutos; houve depois uma qu
 
 - **Pessoa:** [processo, decisões e limitações](docs/PROCESS.md), em inglês.
 - **IA:** [prompt pronto para copiar](docs/AI-PROMPT.md). Peça resposta em português; o prompt exige identificação, backup, validação gradual e condições de parada.
-- **Código disponível:** [pacote público reproduzível do W1](https://github.com/leandroxse/w1-aml/tree/873f93650420a6b65b5f8e881179cf945fb7f64c/contributions/w1). O DTB completo, o módulo de clock e o instalador da eMMC não são fornecidos aqui; a IA não deve inventá-los.
+- **Fontes disponíveis:** [fixes isolados do W1, patch completo para Linux 6.18, módulo de clock S4 e DTS da placa](docs/FIXES.md). Sem firmware, módulos prontos ou instalador da eMMC. O DTS de cpufreq contém frequências experimentais; leia os limites antes de usar.
 
 ## Contribuições e créditos
 

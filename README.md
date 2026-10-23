@@ -14,13 +14,17 @@
 
 ---
 
+## Your TV box is different? Start here.
+
+**“I want to do this on my own box or stick.”** You do not need the same model. Use the [device-specific research prompt](docs/AI-OTHER-DEVICE.md): it asks for your hardware and goal, compares GitHub projects and forum reports, checks failures and recovery, then helps build a step-by-step guide. It must report when no supported route is found.
+
 ## From Android TV box to Debian server
 
 This project documents how one Aquário STV-3000 Plus became a small Debian server: working W1 Wi-Fi, direct Linux boot from internal eMMC, CPU frequency scaling and recovery mechanisms.
 
-**Start here:** [The process](docs/PROCESS.md) · [Copy the AI prompt](docs/AI-PROMPT.md) · [Published contributions](#published-contributions)
+**Start here:** [The process](docs/PROCESS.md) · [Copy the AI prompt](docs/AI-PROMPT.md) · [Fixes & build guide](docs/FIXES.md) · [Published contributions](#published-contributions)
 
-> **Scope:** a technical case study and guided workflow, not a Linux distribution or a universal installer. No ready-made disk image, firmware, credentials or private backups are distributed here. The full board integration is not packaged in this repository.
+> **Scope:** a technical case study and guided workflow, not a Linux distribution or a universal installer. No ready-made disk image, firmware, credentials or private backups are distributed here. Selected integration sources are included; this is not a complete bootable kit.
 
 ## What changed
 
@@ -69,7 +73,7 @@ Experimental only. One short test reached 80 °C in two minutes; a later unexpla
 
 - **Human workflow:** [Process, findings, validation and limits](docs/PROCESS.md).
 - **AI workflow:** [A separate, ready-to-copy prompt](docs/AI-PROMPT.md), with identification, backup, staged validation and stop conditions. Ask the assistant to respond in your language.
-- **Implementation boundary:** the public W1 reproduction package is linked below. This repository does not supply the complete board DTB, clock module or eMMC installer; the prompt must not invent them.
+- **Ready-to-inspect sources:** [isolated W1 fixes, full Linux 6.18 patch, S4 clock module and board DTS](docs/FIXES.md). No firmware, prebuilt modules or eMMC installer are supplied. The CPU-scaling DTS includes experimental operating points; read its limits before use.
 
 ## Published contributions
 

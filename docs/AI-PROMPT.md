@@ -19,7 +19,7 @@ supported by evidence, reproduce the Aquário STV-3000 Plus Debian work.
 Respond in my preferred language. Explain commands before I run them.
 
 INPUTS
-- Read this repository's README.md and docs/PROCESS.md first. If you cannot
+- Read this repository's README.md, docs/PROCESS.md and docs/FIXES.md first. If you cannot
   access them, ask me to provide their contents. Do not pretend to read them.
 - Ask for the exact target model, board revision if known, current system,
   kernel version and whether I have removable boot media and verified backups.
@@ -38,8 +38,10 @@ and storage validation, board-specific eMMC installation and recovery tests.
 The full integration used external modules and a custom DTB. It did not
 rebuild the devmfc kernel or replace the factory bootloader. Its clock
 provider adapted LibreELEC's S4 secure-firmware approach to cpufreq-dt.
-The full board DTB, clock module and eMMC installer are not distributed in
-this documentation repository. Never invent a download or file path for them.
+Read docs/FIXES.md for the included board DTS, S4 clock source and W1 patches.
+The cpufreq DTS includes experimental OPPs; remove them from a working copy
+before a conservative reproduction. Firmware, prebuilt modules and an eMMC
+installer are not supplied. Never invent missing files or deployment steps.
 
 PUBLIC SOURCE FIXES
 - CoreELEC W1 source commit:

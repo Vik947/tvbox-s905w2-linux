@@ -1,0 +1,1962 @@
+/dts-v1/;
+
+/ {
+	compatible = "amlogic,ap201", "amlogic,s4";
+	interrupt-parent = <0x01>;
+	#address-cells = <0x02>;
+	#size-cells = <0x02>;
+	model = "Amlogic Meson S4 S905W2 AP201 Reference Board";
+
+	cpus {
+		#address-cells = <0x02>;
+		#size-cells = <0x00>;
+
+		cpu@0 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a35";
+			reg = <0x00 0x00>;
+			enable-method = "psci";
+			phandle = <0x27>;
+		};
+
+		cpu@1 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a35";
+			reg = <0x00 0x01>;
+			enable-method = "psci";
+		};
+
+		cpu@2 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a35";
+			reg = <0x00 0x02>;
+			enable-method = "psci";
+		};
+
+		cpu@3 {
+			device_type = "cpu";
+			compatible = "arm,cortex-a35";
+			reg = <0x00 0x03>;
+			enable-method = "psci";
+		};
+	};
+
+	gpu_opp_table {
+		compatible = "operating-points-v2";
+		phandle = <0x1f>;
+
+		opp-285 {
+			opp-hz = <0x00 0x1107a769>;
+			opp-microvolt = <0x47e>;
+		};
+
+		opp-400 {
+			opp-hz = <0x00 0x17d78400>;
+			opp-microvolt = <0x47e>;
+		};
+
+		opp-500 {
+			opp-hz = <0x00 0x1dcd6500>;
+			opp-microvolt = <0x47e>;
+		};
+
+		opp-666 {
+			opp-hz = <0x00 0x27bc86aa>;
+			opp-microvolt = <0x47e>;
+		};
+
+		opp-846 {
+			opp-hz = <0x00 0x326cef80>;
+			opp-microvolt = <0x47e>;
+		};
+	};
+
+	audio-controller-0 {
+		compatible = "amlogic,axg-tdm-iface";
+		#sound-dai-cells = <0x00>;
+		sound-name-prefix = "TDM_A";
+		clocks = <0x02 0x31 0x02 0x4f 0x02 0x56>;
+		clock-names = "mclk", "sclk", "lrclk";
+		assigned-clocks = <0x02 0x3b>;
+		assigned-clock-parents = <0x03 0x11>;
+		phandle = <0x3c>;
+	};
+
+	audio-controller-1 {
+		compatible = "amlogic,axg-tdm-iface";
+		#sound-dai-cells = <0x00>;
+		sound-name-prefix = "TDM_B";
+		clocks = <0x02 0x32 0x02 0x50 0x02 0x57>;
+		clock-names = "mclk", "sclk", "lrclk";
+		assigned-clocks = <0x02 0x3c>;
+		assigned-clock-parents = <0x03 0x11>;
+		phandle = <0x3e>;
+	};
+
+	audio-controller-2 {
+		compatible = "amlogic,axg-tdm-iface";
+		#sound-dai-cells = <0x00>;
+		sound-name-prefix = "TDM_C";
+		clocks = <0x02 0x33 0x02 0x51 0x02 0x58>;
+		clock-names = "mclk", "sclk", "lrclk";
+		assigned-clocks = <0x02 0x3d>;
+		assigned-clock-parents = <0x03 0x11>;
+		phandle = <0x40>;
+	};
+
+	timer {
+		compatible = "arm,armv8-timer";
+		interrupts = <0x01 0x0d 0xf08 0x01 0x0e 0xf08 0x01 0x0b 0xf08 0x01 0x0a 0xf08>;
+	};
+
+	psci {
+		compatible = "arm,psci-1.0";
+		method = "smc";
+	};
+
+	xtal-clk {
+		compatible = "fixed-clock";
+		clock-frequency = <0x16e3600>;
+		clock-output-names = "xtal";
+		#clock-cells = <0x00>;
+		phandle = <0x0a>;
+	};
+
+	firmware {
+
+		secure-monitor {
+			compatible = "amlogic,meson-gxbb-sm";
+
+			power-controller {
+				compatible = "amlogic,meson-s4-pwrc";
+				#power-domain-cells = <0x01>;
+				phandle = <0x11>;
+			};
+		};
+	};
+
+	soc {
+		compatible = "simple-bus";
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		interrupt-controller@fff01000 {
+			compatible = "arm,gic-400";
+			#interrupt-cells = <0x03>;
+			#address-cells = <0x00>;
+			interrupt-controller;
+			reg = <0x00 0xfff01000 0x00 0x1000 0x00 0xfff02000 0x00 0x2000 0x00 0xfff04000 0x00 0x2000 0x00 0xfff06000 0x00 0x2000>;
+			interrupts = <0x01 0x09 0xf04>;
+			phandle = <0x01>;
+		};
+
+		bus@fe000000 {
+			compatible = "simple-bus";
+			reg = <0x00 0xfe000000 0x00 0x480000>;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			ranges = <0x00 0x00 0x00 0xfe000000 0x00 0x480000>;
+
+			bus@36000 {
+				compatible = "simple-bus";
+				#address-cells = <0x02>;
+				#size-cells = <0x02>;
+				ranges = <0x00 0x00 0x00 0x36000 0x00 0x2000>;
+
+				video-lut@48 {
+					compatible = "amlogic,canvas";
+					reg = <0x00 0x48 0x00 0x14>;
+					phandle = <0x20>;
+				};
+			};
+
+			hdmi-tx@300000 {
+				compatible = "amlogic,meson-s4-dw-hdmi";
+				reg = <0x00 0x300000 0x00 0x10000>;
+				interrupts = <0x00 0xcc 0x01>;
+				resets = <0x04 0x10 0x04 0x16 0x04 0x1d>;
+				reset-names = "hdmitx_apb", "hdmitx", "hdmitx_phy";
+				clocks = <0x05 0x43 0x05 0xcb 0x05 0xd2>;
+				clock-names = "isfr", "iahb", "venci";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				#sound-dai-cells = <0x00>;
+				status = "okay";
+				pinctrl-0 = <0x06 0x07>;
+				pinctrl-names = "default";
+
+				port@0 {
+					reg = <0x00>;
+
+					endpoint {
+						remote-endpoint = <0x08>;
+						phandle = <0x22>;
+					};
+				};
+
+				port@1 {
+					reg = <0x01>;
+
+					endpoint {
+						remote-endpoint = <0x09>;
+						phandle = <0x47>;
+					};
+				};
+			};
+
+			clock-controller@0 {
+				compatible = "amlogic,s4-peripherals-clkc";
+				reg = <0x00 0x00 0x00 0x49c>;
+				clocks = <0x03 0x03 0x03 0x0d 0x03 0x05 0x03 0x07 0x03 0x09 0x03 0x0b 0x03 0x11 0x03 0x0f 0x03 0x19 0x03 0x1b 0x03 0x1d 0x03 0x1f 0x03 0x14 0x0a>;
+				clock-names = "fclk_div2", "fclk_div2p5", "fclk_div3", "fclk_div4", "fclk_div5", "fclk_div7", "hifi_pll", "gp0_pll", "mpll0", "mpll1", "mpll2", "mpll3", "hdmi_pll", "xtal";
+				#clock-cells = <0x01>;
+				phandle = <0x05>;
+			};
+
+			clock-controller@8000 {
+				compatible = "amlogic,s4-pll-clkc";
+				reg = <0x00 0x8000 0x00 0x1e8>;
+				clocks = <0x0a>;
+				clock-names = "xtal";
+				#clock-cells = <0x01>;
+				phandle = <0x03>;
+			};
+
+			watchdog@2100 {
+				compatible = "amlogic,s4-wdt", "amlogic,t7-wdt";
+				reg = <0x00 0x2100 0x00 0x10>;
+				clocks = <0x0a>;
+			};
+
+			pinctrl@4000 {
+				compatible = "amlogic,meson-s4-periphs-pinctrl";
+				#address-cells = <0x02>;
+				#size-cells = <0x02>;
+				ranges;
+				phandle = <0x0b>;
+
+				bank@4000 {
+					reg = <0x00 0x4000 0x00 0x4c 0x00 0x40c0 0x00 0x220>;
+					reg-names = "mux", "gpio";
+					gpio-controller;
+					#gpio-cells = <0x02>;
+					gpio-ranges = <0x0b 0x00 0x00 0x52>;
+					phandle = <0x1b>;
+				};
+
+				remote-pin {
+					phandle = <0x10>;
+
+					mux {
+						groups = "remote_in";
+						function = "remote_in";
+						bias-disable;
+					};
+				};
+
+				i2c0-pins1 {
+
+					mux {
+						groups = "i2c0_sda", "i2c0_scl";
+						function = "i2c0";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c1-pins1 {
+
+					mux {
+						groups = "i2c1_sda_c", "i2c1_scl_c";
+						function = "i2c1";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c1-pins2 {
+
+					mux {
+						groups = "i2c1_sda_d", "i2c1_scl_d";
+						function = "i2c1";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c1-pins3 {
+
+					mux {
+						groups = "i2c1_sda_h", "i2c1_scl_h";
+						function = "i2c1";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c1-pins4 {
+
+					mux {
+						groups = "i2c1_sda_x", "i2c1_scl_x";
+						function = "i2c1";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c2-pins1 {
+
+					mux {
+						groups = "i2c2_sda_d", "i2c2_scl_d";
+						function = "i2c2";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c2-pins2 {
+
+					mux {
+						groups = "i2c2_sda_h8", "i2c2_scl_h9";
+						function = "i2c2";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c2-pins3 {
+
+					mux {
+						groups = "i2c2_sda_h0", "i2c2_scl_h1";
+						function = "i2c2";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c3-pins1 {
+
+					mux {
+						groups = "i2c3_sda_x", "i2c3_scl_x";
+						function = "i2c3";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c3-pins2 {
+
+					mux {
+						groups = "i2c3_sda_z", "i2c3_scl_z";
+						function = "i2c3";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c4-pins1 {
+
+					mux {
+						groups = "i2c4_sda_c", "i2c4_scl_c";
+						function = "i2c4";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c4-pins2 {
+
+					mux {
+						groups = "i2c4_sda_d", "i2c4_scl_d";
+						function = "i2c4";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				i2c4-pins3 {
+
+					mux {
+						groups = "i2c4_sda_z", "i2c4_scl_z";
+						function = "i2c4";
+						drive-strength-microamp = <0xbb8>;
+						bias-disable;
+					};
+				};
+
+				nand-pins {
+
+					mux {
+						groups = "emmc_nand_d0", "emmc_nand_d1", "emmc_nand_d2", "emmc_nand_d3", "emmc_nand_d4", "emmc_nand_d5", "emmc_nand_d6", "emmc_nand_d7", "nand_ce0", "nand_ale", "nand_cle", "nand_wen_clk", "nand_ren_wr";
+						function = "nand";
+						input-enable;
+					};
+				};
+
+				pwm-a-pins1 {
+
+					mux {
+						groups = "pwm_a_d";
+						function = "pwm_a";
+					};
+				};
+
+				pwm-a-pins2 {
+
+					mux {
+						groups = "pwm_a_x";
+						function = "pwm_a";
+					};
+				};
+
+				pwm-b-pins1 {
+
+					mux {
+						groups = "pwm_b_d";
+						function = "pwm_b";
+					};
+				};
+
+				pwm-b-pins2 {
+
+					mux {
+						groups = "pwm_b_x";
+						function = "pwm_b";
+					};
+				};
+
+				pwm-c-pins1 {
+
+					mux {
+						groups = "pwm_c_d";
+						function = "pwm_c";
+					};
+				};
+
+				pwm-c-pins2 {
+
+					mux {
+						groups = "pwm_c_x";
+						function = "pwm_c";
+					};
+				};
+
+				pwm-d-pins1 {
+
+					mux {
+						groups = "pwm_d_d";
+						function = "pwm_d";
+					};
+				};
+
+				pwm-d-pins2 {
+
+					mux {
+						groups = "pwm_d_h";
+						function = "pwm_d";
+					};
+				};
+
+				pwm-e-pins1 {
+					phandle = <0x0e>;
+
+					mux {
+						groups = "pwm_e_x";
+						function = "pwm_e";
+					};
+				};
+
+				pwm-e-pins2 {
+
+					mux {
+						groups = "pwm_e_z";
+						function = "pwm_e";
+					};
+				};
+
+				pwm-f-pins1 {
+
+					mux {
+						groups = "pwm_f_x";
+						function = "pwm_f";
+					};
+				};
+
+				pwm-f-pins2 {
+
+					mux {
+						groups = "pwm_f_z";
+						function = "pwm_f";
+					};
+				};
+
+				pwm-g-pins1 {
+
+					mux {
+						groups = "pwm_g_d";
+						function = "pwm_g";
+					};
+				};
+
+				pwm-g-pins2 {
+
+					mux {
+						groups = "pwm_g_z";
+						function = "pwm_g";
+					};
+				};
+
+				pwm-h-pins {
+
+					mux {
+						groups = "pwm_h";
+						function = "pwm_h";
+					};
+				};
+
+				pwm-i-pins1 {
+
+					mux {
+						groups = "pwm_i_d";
+						function = "pwm_i";
+					};
+				};
+
+				pwm-i-pins2 {
+
+					mux {
+						groups = "pwm_i_h";
+						function = "pwm_i";
+					};
+				};
+
+				pwm-j-pins {
+
+					mux {
+						groups = "pwm_j";
+						function = "pwm_j";
+					};
+				};
+
+				pwm-a-hiz-pins {
+
+					mux {
+						groups = "pwm_a_hiz";
+						function = "pwm_a_hiz";
+					};
+				};
+
+				pwm-b-hiz-pins {
+
+					mux {
+						groups = "pwm_b_hiz";
+						function = "pwm_b_hiz";
+					};
+				};
+
+				pwm-c-hiz-pins {
+
+					mux {
+						groups = "pwm_c_hiz";
+						function = "pwm_c_hiz";
+					};
+				};
+
+				pwm-g-hiz-pins {
+
+					mux {
+						groups = "pwm_g_hiz";
+						function = "pwm_g_hiz";
+					};
+				};
+
+				sdcard-pins {
+					phandle = <0x19>;
+
+					mux {
+						groups = "sdcard_d0_c", "sdcard_d1_c", "sdcard_d2_c", "sdcard_d3_c", "sdcard_clk_c", "sdcard_cmd_c";
+						function = "sdcard";
+						bias-pull-up;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				sdcard-clk-gate-pins {
+					phandle = <0x1a>;
+
+					mux {
+						groups = "GPIOC_4";
+						function = "gpio_periphs";
+						bias-pull-down;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				emmc-pins {
+					phandle = <0x1c>;
+
+					mux-0 {
+						groups = "emmc_nand_d0", "emmc_nand_d1", "emmc_nand_d2", "emmc_nand_d3", "emmc_nand_d4", "emmc_nand_d5", "emmc_nand_d6", "emmc_nand_d7", "emmc_cmd";
+						function = "emmc";
+						bias-pull-up;
+						drive-strength-microamp = <0xfa0>;
+					};
+
+					mux-1 {
+						groups = "emmc_clk";
+						function = "emmc";
+						bias-pull-up;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				emmc-ds-pins {
+					phandle = <0x1d>;
+
+					mux {
+						groups = "emmc_nand_ds";
+						function = "emmc";
+						bias-pull-down;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				emmc-clk-gate-pins {
+					phandle = <0x1e>;
+
+					mux {
+						groups = "GPIOB_8";
+						function = "gpio_periphs";
+						bias-pull-down;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				sdio-pins {
+					phandle = <0x15>;
+
+					mux {
+						groups = "sdio_d0", "sdio_d1", "sdio_d2", "sdio_d3", "sdio_clk", "sdio_cmd";
+						function = "sdio";
+						bias-pull-up;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				sdio-clk-gate-pins {
+					phandle = <0x16>;
+
+					mux {
+						groups = "GPIOX_4";
+						function = "gpio_periphs";
+						bias-pull-down;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				spicc0-pins_x {
+
+					mux {
+						groups = "spi_a_mosi_x", "spi_a_miso_x", "spi_a_clk_x";
+						function = "spi_a";
+						drive-strength-microamp = <0xbb8>;
+					};
+				};
+
+				spicc0-pins-h {
+
+					mux {
+						groups = "spi_a_mosi_h", "spi_a_miso_h", "spi_a_clk_h";
+						function = "spi_a";
+						drive-strength-microamp = <0xbb8>;
+					};
+				};
+
+				spicc0-pins-z {
+
+					mux {
+						groups = "spi_a_mosi_z", "spi_a_miso_z", "spi_a_clk_z";
+						function = "spi_a";
+						drive-strength-microamp = <0xbb8>;
+					};
+				};
+
+				hdmitx-hpd {
+					phandle = <0x06>;
+
+					mux {
+						groups = "hdmitx_hpd_in";
+						function = "hdmitx";
+						bias-disable;
+					};
+				};
+
+				hdmitx-ddc {
+					phandle = <0x07>;
+
+					mux {
+						groups = "hdmitx_sda", "hdmitx_sck";
+						function = "hdmitx";
+						bias-disable;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				a_uart {
+
+					mux {
+						groups = "uart_a_tx", "uart_a_rx", "uart_a_cts", "uart_a_rts";
+						function = "uart_a";
+					};
+				};
+
+				c_uart {
+
+					mux {
+						groups = "uart_c_tx", "uart_c_rx";
+						function = "uart_c";
+					};
+				};
+
+				d_uart1 {
+
+					mux {
+						groups = "uart_d_tx_h", "uart_d_rx_h";
+						function = "uart_d";
+					};
+				};
+
+				d_uart2 {
+
+					mux {
+						groups = "uart_d_tx_z", "uart_d_rx_z";
+						function = "uart_d";
+					};
+				};
+
+				e_uart1 {
+
+					mux {
+						groups = "uart_e_tx_h", "uart_e_rx_h";
+						function = "uart_e";
+					};
+				};
+
+				e_uart2 {
+
+					mux {
+						groups = "uart_e_tx_z11", "uart_e_rx_z12";
+						function = "uart_e";
+					};
+				};
+
+				e_uart3 {
+
+					mux {
+						groups = "uart_e_tx_z8", "uart_e_rx_z9";
+						function = "uart_e";
+					};
+				};
+
+				all_nand_pins {
+
+					mux {
+						groups = "emmc_nand_d0", "emmc_nand_d1", "emmc_nand_d2", "emmc_nand_d3", "emmc_nand_d4", "emmc_nand_d5", "emmc_nand_d6", "emmc_nand_d7", "nand_ce0", "nand_ale", "nand_cle", "nand_wen_clk", "nand_ren_wr";
+						function = "nand";
+						input-enable;
+					};
+				};
+
+				nand_cs {
+
+					mux {
+						groups = "nand_ce0";
+						function = "nand";
+					};
+				};
+
+				sd_to_ao_uart_clr_pins {
+
+					mux {
+						groups = "GPIOD_0", "GPIOD_1";
+						function = "gpio_periphs";
+					};
+				};
+
+				ao_to_sd_uart_pins {
+
+					mux {
+						groups = "uart_b_tx_c", "uart_b_rx_c";
+						function = "uart_b";
+						bias-pull-up;
+						input-enable;
+					};
+				};
+
+				ao_uart_pins {
+					phandle = <0x0f>;
+
+					mux {
+						groups = "uart_b_tx_d", "uart_b_rx_d";
+						function = "uart_b";
+						bias-pull-up;
+						input-enable;
+					};
+				};
+
+				sd_clr_all_pins {
+
+					mux {
+						groups = "GPIOC_0", "GPIOC_1", "GPIOC_2", "GPIOC_3", "GPIOC_5";
+						function = "gpio_periphs";
+						output-high;
+					};
+
+					mux1 {
+						groups = "GPIOC_4";
+						function = "gpio_periphs";
+						output-low;
+					};
+				};
+
+				sd_clr_noall_pins {
+
+					mux {
+						groups = "GPIOC_0", "GPIOC_1", "GPIOC_4", "GPIOC_5";
+						function = "gpio_periphs";
+						output-high;
+					};
+				};
+
+				sd_1bit_pins {
+
+					mux {
+						groups = "sdcard_d0_c", "sdcard_clk_c", "sdcard_cmd_c";
+						function = "sdcard";
+						bias-pull-up;
+						drive-strength-microamp = <0xfa0>;
+					};
+				};
+
+				sd_iso7816_pins {
+
+					mux {
+						groups = "iso7816_clk_h", "iso7816_data_h";
+						function = "iso7816";
+						input-enable;
+						bias-pull-down;
+					};
+				};
+
+				tdm_a {
+
+					mux {
+						groups = "tdm_sclk0", "tdm_fs0", "tdm_d0", "tdm_d1";
+						function = "tdm";
+					};
+				};
+
+				pdmin {
+
+					mux {
+						groups = "pdm_dclk_d", "pdm_din0_d";
+						function = "pdm";
+					};
+				};
+
+				spdifout {
+
+					mux {
+						groups = "spdif_out_h";
+						function = "spdif_out";
+					};
+				};
+
+				spdifout_a_mute {
+
+					mux {
+						groups = "GPIOH_4";
+						function = "gpio_periphs";
+						output-low;
+					};
+				};
+
+				dvb_s_ts0_pins {
+
+					tsin_a {
+						groups = "tsin_a_sop", "tsin_a_valid", "tsin_a_clk", "tsin_a_din0";
+						function = "tsin_a";
+					};
+				};
+
+				hdmitx_hpd {
+
+					mux {
+						groups = "hdmitx_hpd_in";
+						function = "hdmitx";
+						bias-disable;
+					};
+				};
+
+				hdmitx_hpd_gpio {
+
+					mux {
+						groups = "GPIOH_1";
+						function = "gpio_periphs";
+						bias-disable;
+					};
+				};
+
+				hdmitx_ddc {
+
+					mux {
+						groups = "hdmitx_sda", "hdmitx_sck";
+						function = "hdmitx";
+						bias-disable;
+						drive-strength = <0x03>;
+					};
+				};
+
+				dtvdemod_if_agc_pins {
+
+					mux {
+						groups = "dtv_a_if_agc_z6", "dtv_b_if_agc";
+						function = "dtv";
+					};
+				};
+
+				ee_ceca {
+
+					mux {
+						groups = "ao_cec_a";
+						function = "ao_cec_a";
+					};
+				};
+
+				ee_cecb {
+
+					mux {
+						groups = "ao_cec_b";
+						function = "ao_cec_b";
+					};
+				};
+
+				jtag_a_pin {
+
+					mux {
+						groups = "jtag_1_tdi", "jtag_1_tdo", "jtag_1_clk", "jtag_1_tms";
+						function = "jtag_1";
+					};
+				};
+
+				jtag_b_pin {
+
+					mux {
+						groups = "jtag_2_tdi", "jtag_2_tdo", "jtag_2_clk", "jtag_2_tms";
+						function = "jtag_2";
+					};
+				};
+
+				spifc_pins {
+
+					mux {
+						groups = "spif_hold", "spif_mo", "spif_mi", "spif_clk", "spif_wp", "spif_cs";
+						function = "spif";
+						drive-strength-microamp = <0xbb8>;
+					};
+				};
+
+				irblaster_pin {
+
+					mux {
+						groups = "remote_out";
+						function = "remote_out";
+					};
+				};
+			};
+
+			interrupt-controller@4080 {
+				compatible = "amlogic,meson-s4-gpio-intc", "amlogic,meson-gpio-intc";
+				reg = <0x00 0x4080 0x00 0x20>;
+				interrupt-controller;
+				#interrupt-cells = <0x02>;
+				amlogic,channel-interrupts = <0x0a 0x0b 0x0c 0x0d 0x0e 0x0f 0x10 0x11 0x12 0x13 0x14 0x15>;
+			};
+
+			temperature-sensor@20000 {
+				compatible = "amlogic,s4-cpu-thermal", "amlogic,g12a-thermal";
+				reg = <0x00 0x20000 0x00 0x50>;
+				interrupts = <0x00 0x1e 0x04>;
+				clocks = <0x05 0x45>;
+				#thermal-sensor-cells = <0x00>;
+				amlogic,ao-secure = <0x0c>;
+				phandle = <0x25>;
+			};
+
+			mdio-multiplexer@28000 {
+				compatible = "amlogic,g12a-mdio-mux";
+				reg = <0x00 0x28000 0x00 0xa4>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				clocks = <0x05 0xab 0x0a 0x03 0x16>;
+				clock-names = "pclk", "clkin0", "clkin1";
+				mdio-parent-bus = <0x0d>;
+
+				mdio@0 {
+					reg = <0x00>;
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+				};
+
+				mdio@1 {
+					reg = <0x01>;
+					#address-cells = <0x01>;
+					#size-cells = <0x00>;
+
+					ethernet-phy@8 {
+						compatible = "ethernet-phy-id0180.3301", "ethernet-phy-ieee802.3-c22";
+						interrupts = <0x00 0x4b 0x04>;
+						reg = <0x08>;
+						max-speed = <0x64>;
+						phandle = <0x13>;
+					};
+				};
+			};
+
+			clock-measure@48000 {
+				compatible = "amlogic,s4-clk-measure";
+				reg = <0x00 0x48000 0x00 0x1c>;
+			};
+
+			spi@50000 {
+				compatible = "amlogic,meson-g12a-spicc";
+				reg = <0x00 0x50000 0x00 0x44>;
+				interrupts = <0x00 0xb7 0x04>;
+				clocks = <0x05 0xc3 0x05 0x84>;
+				clock-names = "core", "pclk";
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "disabled";
+			};
+
+			pwm@58000 {
+				compatible = "amlogic,meson-s4-pwm";
+				reg = <0x00 0x58000 0x00 0x24>;
+				clocks = <0x05 0x87 0x05 0x8a>;
+				#pwm-cells = <0x03>;
+				status = "disabled";
+			};
+
+			pwm@5a000 {
+				compatible = "amlogic,meson-s4-pwm";
+				reg = <0x00 0x5a000 0x00 0x24>;
+				clocks = <0x05 0x8d 0x05 0x90>;
+				#pwm-cells = <0x03>;
+				status = "disabled";
+			};
+
+			pwm@5c000 {
+				compatible = "amlogic,meson-s4-pwm";
+				reg = <0x00 0x5c000 0x00 0x24>;
+				clocks = <0x05 0x93 0x05 0x96>;
+				#pwm-cells = <0x03>;
+				status = "okay";
+				pinctrl-0 = <0x0e>;
+				pinctrl-names = "default";
+				phandle = <0x28>;
+			};
+
+			pwm@5e000 {
+				compatible = "amlogic,meson-s4-pwm";
+				reg = <0x00 0x5e000 0x00 0x24>;
+				clocks = <0x05 0x99 0x05 0x9c>;
+				#pwm-cells = <0x03>;
+				status = "disabled";
+			};
+
+			pwm@60000 {
+				compatible = "amlogic,meson-s4-pwm";
+				reg = <0x00 0x60000 0x00 0x24>;
+				clocks = <0x05 0x9f 0x05 0xa2>;
+				#pwm-cells = <0x03>;
+				status = "okay";
+				phandle = <0x2b>;
+			};
+
+			i2c@66000 {
+				compatible = "amlogic,meson-axg-i2c";
+				reg = <0x00 0x66000 0x00 0x20>;
+				interrupts = <0x00 0xa0 0x01>;
+				clocks = <0x05 0xc6>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "disabled";
+			};
+
+			i2c@68000 {
+				compatible = "amlogic,meson-axg-i2c";
+				reg = <0x00 0x68000 0x00 0x20>;
+				interrupts = <0x00 0xa1 0x01>;
+				clocks = <0x05 0xc7>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "disabled";
+			};
+
+			i2c@6a000 {
+				compatible = "amlogic,meson-axg-i2c";
+				reg = <0x00 0x6a000 0x00 0x20>;
+				interrupts = <0x00 0xa2 0x01>;
+				clocks = <0x05 0xc8>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "disabled";
+			};
+
+			i2c@6c000 {
+				compatible = "amlogic,meson-axg-i2c";
+				reg = <0x00 0x6c000 0x00 0x20>;
+				interrupts = <0x00 0xa3 0x01>;
+				clocks = <0x05 0xc9>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "disabled";
+			};
+
+			i2c@6e000 {
+				compatible = "amlogic,meson-axg-i2c";
+				reg = <0x00 0x6e000 0x00 0x20>;
+				interrupts = <0x00 0xa4 0x01>;
+				clocks = <0x05 0xca>;
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				status = "disabled";
+			};
+
+			nand-controller@8c800 {
+				compatible = "amlogic,meson-axg-nfc";
+				reg = <0x00 0x8c800 0x00 0x100 0x00 0x8c000 0x00 0x04>;
+				reg-names = "nfc", "emmc";
+				interrupts = <0x00 0xaf 0x01>;
+				clocks = <0x05 0x7b 0x03 0x03>;
+				clock-names = "core", "device";
+				status = "disabled";
+			};
+
+			serial@7a000 {
+				compatible = "amlogic,meson-s4-uart", "amlogic,meson-ao-uart";
+				reg = <0x00 0x7a000 0x00 0x18>;
+				interrupts = <0x00 0xa9 0x01>;
+				clocks = <0x0a 0x05 0xbb 0x0a>;
+				clock-names = "xtal", "pclk", "baud";
+				status = "okay";
+				pinctrl-0 = <0x0f>;
+			};
+
+			phy@3c000 {
+				compatible = "amlogic,s4-usb2-phy";
+				reg = <0x00 0x3c000 0x00 0x2000>;
+				clocks = <0x0a>;
+				clock-names = "xtal";
+				resets = <0x04 0x08>;
+				reset-names = "phy";
+				#phy-cells = <0x00>;
+				phandle = <0x23>;
+			};
+
+			phy@3e000 {
+				compatible = "amlogic,s4-usb2-phy";
+				reg = <0x00 0x3e000 0x00 0x2000>;
+				clocks = <0x0a>;
+				clock-names = "xtal";
+				resets = <0x04 0x09>;
+				reset-names = "phy";
+				#phy-cells = <0x00>;
+				phandle = <0x24>;
+			};
+
+			reset-controller@2000 {
+				compatible = "amlogic,meson-s4-reset";
+				reg = <0x00 0x2000 0x00 0x98>;
+				#reset-cells = <0x01>;
+				phandle = <0x04>;
+			};
+
+			ao-secure@10220 {
+				compatible = "amlogic,s4-ao-secure", "amlogic,meson-gx-ao-secure", "syscon";
+				reg = <0x00 0x10220 0x00 0x140>;
+				amlogic,has-chip-id;
+				phandle = <0x0c>;
+			};
+
+			ir@84040 {
+				compatible = "amlogic,meson-s4-ir";
+				reg = <0x00 0x84040 0x00 0x30>;
+				interrupts = <0x00 0x16 0x01>;
+				status = "okay";
+				pinctrl-0 = <0x10>;
+				pinctrl-names = "default";
+			};
+
+			rng@440788 {
+				compatible = "amlogic,meson-s4-rng";
+				reg = <0x00 0x440788 0x00 0x0c>;
+			};
+
+			bus@330000 {
+				compatible = "simple-bus";
+				reg = <0x00 0x330000 0x00 0x1000>;
+				#address-cells = <0x02>;
+				#size-cells = <0x02>;
+				ranges = <0x00 0x00 0x00 0x330000 0x00 0x1000>;
+
+				clock-controller@0 {
+					compatible = "amlogic,sm1-audio-clkc";
+					reg = <0x00 0x00 0x00 0xb4>;
+					#clock-cells = <0x01>;
+					#reset-cells = <0x01>;
+					power-domains = <0x11 0x07>;
+					clocks = <0x05 0xb8 0x03 0x19 0x03 0x1b 0x03 0x1d 0x03 0x1f 0x03 0x11 0x03 0x05 0x03 0x07 0x03 0x09>;
+					clock-names = "pclk", "mst_in0", "mst_in1", "mst_in2", "mst_in3", "mst_in4", "mst_in5", "mst_in6", "mst_in7";
+					resets = <0x04 0x20>;
+					phandle = <0x02>;
+				};
+
+				audio-controller@100 {
+					compatible = "amlogic,sm1-toddr", "amlogic,axg-toddr";
+					reg = <0x00 0x100 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "TODDR_A";
+					interrupts = <0x00 0x20 0x01>;
+					clocks = <0x02 0x29>;
+					resets = <0x12 0x00 0x02 0x06>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x2000>;
+					phandle = <0x39>;
+				};
+
+				audio-controller@140 {
+					compatible = "amlogic,sm1-toddr", "amlogic,axg-toddr";
+					reg = <0x00 0x140 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "TODDR_B";
+					interrupts = <0x00 0x21 0x01>;
+					clocks = <0x02 0x2a>;
+					resets = <0x12 0x01 0x02 0x07>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x100>;
+					phandle = <0x3a>;
+				};
+
+				audio-controller@180 {
+					compatible = "amlogic,sm1-toddr", "amlogic,axg-toddr";
+					reg = <0x00 0x180 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "TODDR_C";
+					interrupts = <0x00 0x22 0x01>;
+					clocks = <0x02 0x2b>;
+					resets = <0x12 0x02 0x02 0x08>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x100>;
+					phandle = <0x3b>;
+				};
+
+				audio-controller@1c0 {
+					compatible = "amlogic,sm1-frddr", "amlogic,axg-frddr";
+					reg = <0x00 0x1c0 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "FRDDR_A";
+					interrupts = <0x00 0x24 0x01>;
+					clocks = <0x02 0x26>;
+					resets = <0x12 0x03 0x02 0x09>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x200>;
+					phandle = <0x36>;
+				};
+
+				audio-controller@200 {
+					compatible = "amlogic,sm1-frddr", "amlogic,axg-frddr";
+					reg = <0x00 0x200 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "FRDDR_B";
+					interrupts = <0x00 0x25 0x01>;
+					clocks = <0x02 0x27>;
+					resets = <0x12 0x04 0x02 0x0a>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x100>;
+					phandle = <0x37>;
+				};
+
+				audio-controller@240 {
+					compatible = "amlogic,sm1-frddr", "amlogic,axg-frddr";
+					reg = <0x00 0x240 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "FRDDR_C";
+					interrupts = <0x00 0x26 0x01>;
+					clocks = <0x02 0x28>;
+					resets = <0x12 0x05 0x02 0x0b>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x100>;
+					phandle = <0x38>;
+				};
+
+				reset-controller@280 {
+					compatible = "amlogic,meson-sm1-audio-arb";
+					reg = <0x00 0x280 0x00 0x04>;
+					#reset-cells = <0x01>;
+					clocks = <0x02 0x1d>;
+					phandle = <0x12>;
+				};
+
+				audio-controller@300 {
+					compatible = "amlogic,sm1-tdmin", "amlogic,axg-tdmin";
+					reg = <0x00 0x300 0x00 0x40>;
+					sound-name-prefix = "TDMIN_A";
+					resets = <0x02 0x01>;
+					clocks = <0x02 0x1f 0x02 0x7b 0x02 0x74 0x02 0x82 0x02 0x82>;
+					clock-names = "pclk", "sclk", "sclk_sel", "lrclk", "lrclk_sel";
+					phandle = <0x2f>;
+				};
+
+				audio-controller@340 {
+					compatible = "amlogic,sm1-tdmin", "amlogic,axg-tdmin";
+					reg = <0x00 0x340 0x00 0x40>;
+					sound-name-prefix = "TDMIN_B";
+					resets = <0x02 0x02>;
+					clocks = <0x02 0x20 0x02 0x7c 0x02 0x75 0x02 0x83 0x02 0x83>;
+					clock-names = "pclk", "sclk", "sclk_sel", "lrclk", "lrclk_sel";
+					phandle = <0x30>;
+				};
+
+				audio-controller@380 {
+					compatible = "amlogic,sm1-tdmin", "amlogic,axg-tdmin";
+					reg = <0x00 0x380 0x00 0x40>;
+					sound-name-prefix = "TDMIN_C";
+					resets = <0x02 0x03>;
+					clocks = <0x02 0x21 0x02 0x7d 0x02 0x76 0x02 0x84 0x02 0x84>;
+					clock-names = "pclk", "sclk", "sclk_sel", "lrclk", "lrclk_sel";
+					phandle = <0x31>;
+				};
+
+				audio-controller@3c0 {
+					compatible = "amlogic,sm1-tdmin", "amlogic,axg-tdmin";
+					reg = <0x00 0x3c0 0x00 0x40>;
+					sound-name-prefix = "TDMIN_LB";
+					resets = <0x02 0x04>;
+					clocks = <0x02 0x22 0x02 0x7e 0x02 0x77 0x02 0x85 0x02 0x85>;
+					clock-names = "pclk", "sclk", "sclk_sel", "lrclk", "lrclk_sel";
+					phandle = <0x32>;
+				};
+
+				audio-controller@400 {
+					compatible = "amlogic,g12a-spdifin", "amlogic,axg-spdifin";
+					reg = <0x00 0x400 0x00 0x30>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "SPDIFIN";
+					interrupts = <0x00 0x97 0x01>;
+					clocks = <0x02 0x2d 0x02 0x38>;
+					clock-names = "pclk", "refclk";
+					resets = <0x02 0x11>;
+					phandle = <0x44>;
+				};
+
+				audio-controller@480 {
+					compatible = "amlogic,g12a-spdifout", "amlogic,axg-spdifout";
+					reg = <0x00 0x480 0x00 0x50>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "SPDIFOUT_A";
+					clocks = <0x02 0x2e 0x02 0x37>;
+					clock-names = "pclk", "mclk";
+					resets = <0x02 0x0f>;
+					phandle = <0x41>;
+				};
+
+				audio-controller@500 {
+					compatible = "amlogic,sm1-tdmout";
+					reg = <0x00 0x500 0x00 0x40>;
+					sound-name-prefix = "TDMOUT_A";
+					resets = <0x02 0x0c>;
+					clocks = <0x02 0x23 0x02 0x7f 0x02 0x78 0x02 0x86 0x02 0x86>;
+					clock-names = "pclk", "sclk", "sclk_sel", "lrclk", "lrclk_sel";
+					phandle = <0x2c>;
+				};
+
+				audio-controller@540 {
+					compatible = "amlogic,sm1-tdmout";
+					reg = <0x00 0x540 0x00 0x40>;
+					sound-name-prefix = "TDMOUT_B";
+					resets = <0x02 0x0d>;
+					clocks = <0x02 0x24 0x02 0x80 0x02 0x79 0x02 0x87 0x02 0x87>;
+					clock-names = "pclk", "sclk", "sclk_sel", "lrclk", "lrclk_sel";
+					phandle = <0x2d>;
+				};
+
+				audio-controller@580 {
+					compatible = "amlogic,sm1-tdmout";
+					reg = <0x00 0x580 0x00 0x40>;
+					sound-name-prefix = "TDMOUT_C";
+					resets = <0x02 0x0e>;
+					clocks = <0x02 0x25 0x02 0x81 0x02 0x7a 0x02 0x88 0x02 0x88>;
+					clock-names = "pclk", "sclk", "sclk_sel", "lrclk", "lrclk_sel";
+					phandle = <0x2e>;
+				};
+
+				audio-controller@680 {
+					compatible = "amlogic,g12a-spdifout", "amlogic,axg-spdifout";
+					reg = <0x00 0x680 0x00 0x50>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "SPDIFOUT_B";
+					clocks = <0x02 0x97 0x02 0x98>;
+					clock-names = "pclk", "mclk";
+					resets = <0x02 0x10>;
+					phandle = <0x43>;
+				};
+
+				audio-controller@740 {
+					compatible = "amlogic,s4-tocodec";
+					reg = <0x00 0x740 0x00 0x04>;
+					sound-name-prefix = "TOACODEC";
+					resets = <0x02 0x17>;
+					phandle = <0x35>;
+				};
+
+				audio-controller@744 {
+					compatible = "amlogic,sm1-tohdmitx", "amlogic,g12a-tohdmitx";
+					reg = <0x00 0x744 0x00 0x04>;
+					#sound-dai-cells = <0x01>;
+					sound-name-prefix = "TOHDMITX";
+					resets = <0x02 0x18>;
+					phandle = <0x3d>;
+				};
+
+				audio-controller@840 {
+					compatible = "amlogic,sm1-toddr", "amlogic,axg-toddr";
+					reg = <0x00 0x840 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "TODDR_D";
+					interrupts = <0x00 0x2d 0x01>;
+					clocks = <0x02 0xab>;
+					resets = <0x12 0x06 0x02 0x21>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x100>;
+				};
+
+				audio-controller@880 {
+					compatible = "amlogic,sm1-frddr", "amlogic,axg-frddr";
+					reg = <0x00 0x880 0x00 0x2c>;
+					#sound-dai-cells = <0x00>;
+					sound-name-prefix = "FRDDR_D";
+					interrupts = <0x00 0x2e 0x01>;
+					clocks = <0x02 0xaa>;
+					resets = <0x12 0x07 0x02 0x20>;
+					reset-names = "arb", "rst";
+					amlogic,fifo-depth = <0x100>;
+				};
+
+				audio-controller@E58 {
+					compatible = "amlogic,s4-tdmout-pad";
+					reg = <0x00 0xe58 0x00 0x28>;
+					phandle = <0x34>;
+				};
+			};
+
+			audio-controller@331000 {
+				compatible = "amlogic,sm1-pdm", "amlogic,axg-pdm";
+				reg = <0x00 0x331000 0x00 0x34>;
+				#sound-dai-cells = <0x00>;
+				sound-name-prefix = "PDM";
+				clocks = <0x02 0x1e 0x02 0x39 0x02 0x3a>;
+				clock-names = "pclk", "dclk", "sysclk";
+				resets = <0x02 0x00>;
+				assigned-clocks = <0x02 0x4b 0x02 0x4d>;
+				assigned-clock-parents = <0x03 0x11 0x03 0x11>;
+			};
+
+			audio-controller@1A000 {
+				compatible = "amlogic,t9015";
+				reg = <0x00 0x1a000 0x00 0x14>;
+				#sound-dai-cells = <0x00>;
+				sound-name-prefix = "ACODEC";
+				clocks = <0x05 0xb4>;
+				clock-names = "pclk";
+				resets = <0x04 0x58>;
+				phandle = <0x3f>;
+			};
+		};
+
+		ethernet@fdc00000 {
+			compatible = "amlogic,meson-axg-dwmac", "snps,dwmac-3.70a", "snps,dwmac";
+			reg = <0x00 0xfdc00000 0x00 0x10000 0x00 0xfe024000 0x00 0x08>;
+			interrupts = <0x00 0x4a 0x04>;
+			interrupt-names = "macirq";
+			power-domains = <0x11 0x05>;
+			clocks = <0x05 0xb9 0x03 0x03 0x03 0x1d>;
+			clock-names = "stmmaceth", "clkin0", "clkin1";
+			rx-fifo-depth = <0x1000>;
+			tx-fifo-depth = <0x800>;
+			status = "okay";
+			phy-handle = <0x13>;
+			phy-mode = "rmii";
+
+			mdio {
+				#address-cells = <0x01>;
+				#size-cells = <0x00>;
+				compatible = "snps,dwmac-mdio";
+				phandle = <0x0d>;
+			};
+		};
+
+		mmc@fe088000 {
+			compatible = "amlogic,meson-axg-mmc";
+			reg = <0x00 0xfe088000 0x00 0x800>;
+			interrupts = <0x00 0xb0 0x04>;
+			clocks = <0x05 0xb0 0x05 0x7e 0x03 0x03>;
+			clock-names = "core", "clkin0", "clkin1";
+			resets = <0x04 0x98>;
+			cap-sdio-irq;
+			keep-power-in-suspend;
+			status = "okay";
+			assigned-clocks = <0x05 0x7e>;
+			assigned-clock-rates = <0x16e3600>;
+			bus-width = <0x04>;
+			cap-sd-highspeed;
+			sd-uhs-sdr50;
+			sd-uhs-sdr104;
+			max-frequency = <0x5f5e100>;
+			non-removable;
+			disable-wp;
+			no-sd;
+			no-mmc;
+			mmc-pwrseq = <0x14>;
+			pinctrl-0 = <0x15>;
+			pinctrl-1 = <0x16>;
+			pinctrl-names = "default", "clk-gate";
+			vmmc-supply = <0x17>;
+			vqmmc-supply = <0x18>;
+		};
+
+		mmc@fe08a000 {
+			compatible = "amlogic,meson-axg-mmc";
+			reg = <0x00 0xfe08a000 0x00 0x800>;
+			interrupts = <0x00 0xb1 0x01>;
+			clocks = <0x05 0xb1 0x05 0x81 0x03 0x03>;
+			clock-names = "core", "clkin0", "clkin1";
+			resets = <0x04 0x99>;
+			status = "okay";
+			assigned-clocks = <0x05 0x81>;
+			assigned-clock-rates = <0x16e3600>;
+			pinctrl-0 = <0x19>;
+			pinctrl-1 = <0x1a>;
+			pinctrl-names = "default", "clk-gate";
+			bus-width = <0x04>;
+			cap-sd-highspeed;
+			disable-wp;
+			max-frequency = <0x1312d00>;
+			cd-gpios = <0x1b 0x14 0x01>;
+			vmmc-supply = <0x17>;
+			vqmmc-supply = <0x17>;
+		};
+
+		mmc@fe08c000 {
+			compatible = "amlogic,meson-axg-mmc";
+			reg = <0x00 0xfe08c000 0x00 0x800>;
+			interrupts = <0x00 0xb2 0x01>;
+			clocks = <0x05 0xb2 0x05 0x7b 0x03 0x03>;
+			clock-names = "core", "clkin0", "clkin1";
+			resets = <0x04 0x9a>;
+			no-sdio;
+			no-sd;
+			status = "okay";
+			assigned-clocks = <0x05 0x7b>;
+			assigned-clock-rates = <0x16e3600>;
+			pinctrl-0 = <0x1c 0x1d>;
+			pinctrl-1 = <0x1e>;
+			pinctrl-names = "default", "clk-gate";
+			bus-width = <0x08>;
+			cap-mmc-highspeed;
+			max-frequency = <0xbebc200>;
+			non-removable;
+			disable-wp;
+			vmmc-supply = <0x17>;
+			vqmmc-supply = <0x18>;
+			mmc-ddr-1_8v;
+			mmc-hs200-1_8v;
+		};
+
+		gpu@fe400000 {
+			compatible = "amlogic,meson-g12a-mali", "arm,mali-bifrost";
+			reg = <0x00 0xfe400000 0x00 0x40000>;
+			interrupt-parent = <0x01>;
+			interrupts = <0x00 0x92 0x04 0x00 0x91 0x04 0x00 0x90 0x04>;
+			interrupt-names = "job", "mmu", "gpu";
+			clocks = <0x05 0x4c>;
+			clock-names = "gpu_mux";
+			resets = <0x04 0x21 0x04 0x22>;
+			operating-points-v2 = <0x1f>;
+			#cooling-cells = <0x02>;
+		};
+
+		vpu@ff000000 {
+			compatible = "amlogic,meson-s4-vpu";
+			reg = <0x00 0xff000000 0x00 0x40000 0x00 0xfe008000 0x00 0x2000 0x00 0xfe000000 0x00 0x2000 0x00 0xfe00c000 0x00 0x800 0x00 0xfe010000 0x00 0x100>;
+			reg-names = "vpu", "hhi", "clkctrl", "pwrctrl", "sysctrl";
+			interrupts = <0x00 0xc5 0x01>;
+			#address-cells = <0x01>;
+			#size-cells = <0x00>;
+			amlogic,canvas = <0x20>;
+			power-domains = <0x11 0x02>;
+			clocks = <0x05 0x61 0x05 0x74>;
+			clock-names = "vpu", "vapb";
+			assigned-clocks = <0x05 0x5b 0x05 0x5d 0x05 0x61 0x05 0x6e 0x05 0x70 0x05 0x74>;
+			assigned-clock-parents = <0x05 0x05 0x00 0x05 0x5d 0x05 0x07 0x00 0x05 0x70>;
+			assigned-clock-rates = <0x00 0x27bc86aa 0x00 0x00 0xee6b280 0x00>;
+
+			port@0 {
+				reg = <0x00>;
+
+				endpoint {
+					remote-endpoint = <0x21>;
+					phandle = <0x46>;
+				};
+			};
+
+			port@1 {
+				reg = <0x01>;
+
+				endpoint {
+					remote-endpoint = <0x22>;
+					phandle = <0x08>;
+				};
+			};
+		};
+
+		usb@fe03a000 {
+			compatible = "amlogic,meson-g12a-usb-ctrl";
+			reg = <0x00 0xfe03a000 0x00 0xa0>;
+			interrupts = <0x00 0x81 0x04>;
+			#address-cells = <0x02>;
+			#size-cells = <0x02>;
+			ranges;
+			clocks = <0x05 0xc5>;
+			resets = <0x04 0x04>;
+			dr_mode = "host";
+			phys = <0x23 0x24>;
+			phy-names = "usb2-phy0", "usb2-phy1";
+			power-domains = <0x11 0x03>;
+			status = "okay";
+
+			usb@fde00000 {
+				compatible = "generic-xhci";
+				status = "okay";
+				reg = <0x00 0xfde00000 0x00 0x100000>;
+				interrupts = <0x00 0x82 0x04>;
+				clocks = <0x05 0xcd>;
+			};
+		};
+	};
+
+	thermal-zones {
+
+		cpu-thermal {
+			polling-delay = <0x3e8>;
+			polling-delay-passive = <0x64>;
+			thermal-sensors = <0x25>;
+
+			trips {
+
+				cpu-passive {
+					temperature = <0x14c08>;
+					hysteresis = <0x1388>;
+					type = "passive";
+				};
+
+				cpu-hot {
+					temperature = <0x17318>;
+					hysteresis = <0x1388>;
+					type = "hot";
+					phandle = <0x26>;
+				};
+
+				cpu-critical {
+					temperature = <0x19a28>;
+					hysteresis = <0x3e8>;
+					type = "critical";
+				};
+			};
+
+			cooling-maps {
+
+				cpufreq-cooling_map {
+					trip = <0x26>;
+					cooling-device = <0x27 0x00 0x08>;
+					contribution = <0x400>;
+				};
+			};
+		};
+	};
+
+	chosen {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+		stdout-path = "serial0:921600n8";
+
+		framebuffer-hdmi@7f800000 {
+			compatible = "amlogic,simple-framebuffer", "simple-framebuffer";
+			reg = <0x00 0x7f800000 0x00 0x800000>;
+			amlogic,pipeline = "vpu-hdmi";
+			clocks = <0x05 0x43 0x05 0xcb 0x05 0xd2>;
+			width = <0x780>;
+			height = <0x438>;
+			stride = <0xf00>;
+			format = "r5g6b5";
+			status = "disabled";
+		};
+	};
+
+	aliases {
+		ethernet0 = "/soc/ethernet@fdc00000";
+		mmc0 = "/soc/mmc@fe08a000";
+		mmc1 = "/soc/mmc@fe08c000";
+		serial0 = "/soc/bus@fe000000/serial@7a000";
+	};
+
+	reserved-memory {
+		#address-cells = <0x02>;
+		#size-cells = <0x02>;
+		ranges;
+
+		secmon@5000000 {
+			reg = <0x00 0x5000000 0x00 0x3400000>;
+			no-map;
+		};
+
+		linux,cma {
+			compatible = "shared-dma-pool";
+			reusable;
+			size = <0x00 0x10000000>;
+			alignment = <0x00 0x400000>;
+			linux,cma-default;
+		};
+	};
+
+	sdio-32k {
+		compatible = "pwm-clock";
+		#clock-cells = <0x00>;
+		clock-frequency = <0x8000>;
+		pwms = <0x28 0x00 0x7736 0x00>;
+		phandle = <0x29>;
+	};
+
+	sdio-pwrseq {
+		compatible = "mmc-pwrseq-simple";
+		reset-gpios = <0x1b 0x36 0x01>;
+		clocks = <0x29>;
+		clock-names = "ext_clock";
+		phandle = <0x14>;
+	};
+
+	regulator-main-5v {
+		compatible = "regulator-fixed";
+		regulator-name = "5V";
+		regulator-min-microvolt = <0x4c4b40>;
+		regulator-max-microvolt = <0x4c4b40>;
+		regulator-always-on;
+		phandle = <0x2a>;
+	};
+
+	regulator-vddao_3v3 {
+		compatible = "regulator-fixed";
+		regulator-name = "VDDAO_3V3";
+		regulator-min-microvolt = <0x325aa0>;
+		regulator-max-microvolt = <0x325aa0>;
+		vin-supply = <0x2a>;
+		regulator-always-on;
+		phandle = <0x17>;
+	};
+
+	regulator-vddio-ao1v8 {
+		compatible = "regulator-fixed";
+		regulator-name = "VDDIO_AO1V8";
+		regulator-min-microvolt = <0x1b7740>;
+		regulator-max-microvolt = <0x1b7740>;
+		vin-supply = <0x17>;
+		regulator-always-on;
+		phandle = <0x18>;
+	};
+
+	regulator-vddcpu {
+		compatible = "pwm-regulator";
+		regulator-name = "VDDCPU";
+		regulator-min-microvolt = <0xa8368>;
+		regulator-max-microvolt = <0x1001a8>;
+		vin-supply = <0x2a>;
+		pwms = <0x2b 0x01 0x5dc 0x00>;
+		pwm-dutycycle-range = <0x64 0x00>;
+		regulator-boot-on;
+		regulator-always-on;
+		voltage-table = <0x1001a8 0x00 0xfda98 0x03 0xfb388 0x06 0xf8c78 0x09 0xf6568 0x0c 0xf3e58 0x0e 0xf1748 0x11 0xef038 0x14 0xec928 0x17 0xea218 0x1a 0xe7b08 0x1d 0xe53f8 0x1f 0xe2ce8 0x22 0xe05d8 0x25 0xddec8 0x28 0xdb7b8 0x2b 0xd90a8 0x2d 0xd6998 0x30 0xd4288 0x33 0xd1b78 0x36 0xcf468 0x38 0xccd58 0x3b 0xca648 0x3e 0xc7f38 0x41 0xc5828 0x44 0xc3118 0x46 0xc0a08 0x49 0xbe2f8 0x4c 0xbbbe8 0x4f 0xb94d8 0x51 0xb6dc8 0x54 0xb46b8 0x57 0xb1fa8 0x59 0xaf898 0x5c 0xad188 0x5f 0xaaa78 0x62 0xa8368 0x64>;
+	};
+
+	audio-codec-1 {
+		compatible = "dmic-codec";
+		#sound-dai-cells = <0x00>;
+		num-channels = <0x02>;
+		wakeup-delay-ms = <0x32>;
+		sound-name-prefix = "MIC";
+	};
+
+	audio-amplifier-0 {
+		compatible = "simple-audio-amplifier";
+		enable-gpios = <0x1b 0x2c 0x00>;
+		#sound-dai-cells = <0x00>;
+		sound-name-prefix = "10U2";
+		phandle = <0x33>;
+	};
+
+	audio-spdif-in {
+		compatible = "linux,spdif-dir";
+		#sound-dai-cells = <0x00>;
+		sound-name-prefix = "DIR";
+		phandle = <0x45>;
+	};
+
+	audio-spdif-out {
+		compatible = "linux,spdif-dit";
+		#sound-dai-cells = <0x00>;
+		sound-name-prefix = "DIT";
+		phandle = <0x42>;
+	};
+
+	sound {
+		compatible = "amlogic,axg-sound-card";
+		model = "aq222";
+		audio-widgets = "Line", "Lineout";
+		audio-aux-devs = <0x2c 0x2d 0x2e 0x2f 0x30 0x31 0x32 0x33 0x34 0x35>;
+		audio-routing = "TDMOUT_A IN 0", "FRDDR_A OUT 0", "TDMOUT_A IN 1", "FRDDR_B OUT 0", "TDMOUT_A IN 2", "FRDDR_C OUT 0", "TDM_A Playback", "TDMOUT_A OUT", "TDMA_OUT SEL", "TDM_A Playback", "TDMOUT_B IN 0", "FRDDR_A OUT 1", "TDMOUT_B IN 1", "FRDDR_B OUT 1", "TDMOUT_B IN 2", "FRDDR_C OUT 1", "TDM_B Playback", "TDMOUT_B OUT", "TDMB_OUT SEL", "TDM_B Playback", "TDMOUT_C IN 0", "FRDDR_A OUT 2", "TDMOUT_C IN 1", "FRDDR_B OUT 2", "TDMOUT_C IN 2", "FRDDR_C OUT 2", "TDM_C Playback", "TDMOUT_C OUT", "TDMC_OUT SEL", "TDM_C Playback", "TOACODEC TDMA", "TDM_A Playback", "TOACODEC TDMB", "TDM_B Playback", "TOACODEC TDMC", "TDM_C Playback", "SPDIFOUT_A IN 0", "FRDDR_A OUT 3", "SPDIFOUT_A IN 1", "FRDDR_B OUT 3", "SPDIFOUT_A IN 2", "FRDDR_C OUT 3", "SPDIFOUT_B IN 0", "FRDDR_A OUT 4", "SPDIFOUT_B IN 1", "FRDDR_B OUT 4", "SPDIFOUT_B IN 2", "FRDDR_C OUT 4", "TDMIN_A IN 0", "TDM_A Capture", "TDMIN_A IN 1", "TDM_B Capture", "TDMIN_A IN 2", "TDM_C Capture", "TDMIN_A IN 3", "TDM_A Loopback", "TDMIN_A IN 4", "TDM_B Loopback", "TDMIN_A IN 5", "TDM_C Loopback", "TDMIN_B IN 0", "TDM_A Capture", "TDMIN_B IN 1", "TDM_B Capture", "TDMIN_B IN 2", "TDM_C Capture", "TDMIN_B IN 3", "TDM_A Loopback", "TDMIN_B IN 4", "TDM_B Loopback", "TDMIN_B IN 5", "TDM_C Loopback", "TDMIN_C IN 0", "TDM_A Capture", "TDMIN_C IN 1", "TDM_B Capture", "TDMIN_C IN 2", "TDM_C Capture", "TDMIN_C IN 3", "TDM_A Loopback", "TDMIN_C IN 4", "TDM_B Loopback", "TDMIN_C IN 5", "TDM_C Loopback", "TDMIN_LB IN 3", "TDM_A Capture", "TDMIN_LB IN 4", "TDM_B Capture", "TDMIN_LB IN 5", "TDM_C Capture", "TDMIN_LB IN 0", "TDM_A Loopback", "TDMIN_LB IN 1", "TDM_B Loopback", "TDMIN_LB IN 2", "TDM_C Loopback", "TODDR_A IN 0", "TDMIN_A OUT", "TODDR_B IN 0", "TDMIN_A OUT", "TODDR_C IN 0", "TDMIN_A OUT", "TODDR_A IN 1", "TDMIN_B OUT", "TODDR_B IN 1", "TDMIN_B OUT", "TODDR_C IN 1", "TDMIN_B OUT", "TODDR_A IN 2", "TDMIN_C OUT", "TODDR_B IN 2", "TDMIN_C OUT", "TODDR_C IN 2", "TDMIN_C OUT", "TODDR_A IN 3", "SPDIFIN Capture", "TODDR_B IN 3", "SPDIFIN Capture", "TODDR_C IN 3", "SPDIFIN Capture", "TODDR_A IN 6", "TDMIN_LB OUT", "TODDR_B IN 6", "TDMIN_LB OUT", "TODDR_C IN 6", "TDMIN_LB OUT", "10U2 INL", "ACODEC LOLP", "10U2 INR", "ACODEC LORP", "Lineout", "10U2 OUTL", "Lineout", "10U2 OUTR";
+		assigned-clocks = <0x03 0x11 0x03 0x1d 0x03 0x19 0x03 0x1b>;
+		assigned-clock-rates = <0x1d4c0000 0x11940000 0x10266000 0x17700000>;
+
+		dai-link-0 {
+			sound-dai = <0x36>;
+		};
+
+		dai-link-1 {
+			sound-dai = <0x37>;
+		};
+
+		dai-link-2 {
+			sound-dai = <0x38>;
+		};
+
+		dai-link-3 {
+			sound-dai = <0x39>;
+		};
+
+		dai-link-4 {
+			sound-dai = <0x3a>;
+		};
+
+		dai-link-5 {
+			sound-dai = <0x3b>;
+		};
+
+		dai-link-6 {
+			sound-dai = <0x3c>;
+			dai-format = "dsp_a";
+			dai-tdm-slot-tx-mask-0 = <0x01 0x01>;
+			mclk-fs = <0x100>;
+
+			codec-0 {
+				sound-dai = <0x3d 0x00>;
+			};
+		};
+
+		dai-link-7 {
+			sound-dai = <0x3e>;
+			dai-format = "i2s";
+			dai-tdm-slot-tx-mask-0 = <0x01 0x01>;
+			mclk-fs = <0x100>;
+
+			codec-0 {
+				sound-dai = <0x3f>;
+			};
+
+			codec-1 {
+				sound-dai = <0x3d 0x01>;
+			};
+		};
+
+		dai-link-8 {
+			sound-dai = <0x40>;
+			dai-format = "i2s";
+			dai-tdm-slot-tx-mask-0 = <0x01 0x01>;
+			dai-tdm-slot-tx-mask-1 = <0x01 0x01>;
+			dai-tdm-slot-tx-mask-2 = <0x01 0x01>;
+			dai-tdm-slot-tx-mask-3 = <0x01 0x01>;
+			mclk-fs = <0x100>;
+
+			codec-0 {
+				sound-dai = <0x3f>;
+			};
+
+			codec-1 {
+				sound-dai = <0x3d 0x02>;
+			};
+		};
+
+		dai-link-9 {
+			sound-dai = <0x41>;
+
+			codec-0 {
+				sound-dai = <0x42>;
+			};
+
+			codec-1 {
+				sound-dai = <0x3d 0x04>;
+			};
+		};
+
+		dai-link-10 {
+			sound-dai = <0x43>;
+
+			codec {
+				sound-dai = <0x3d 0x05>;
+			};
+		};
+
+		dai-link-11 {
+			sound-dai = <0x44>;
+
+			codec {
+				sound-dai = <0x45>;
+			};
+		};
+	};
+
+	cvbs-connector {
+		compatible = "composite-video-connector";
+
+		port {
+
+			endpoint {
+				remote-endpoint = <0x46>;
+				phandle = <0x21>;
+			};
+		};
+	};
+
+	hdmi-connector {
+		compatible = "hdmi-connector";
+		type = "a";
+
+		port {
+
+			endpoint {
+				remote-endpoint = <0x47>;
+				phandle = <0x09>;
+			};
+		};
+	};
+};

@@ -1,0 +1,8 @@
+c31dc2bfaec0ee86a210b19cc744561838293665630d3910dd1ad5c202336ee6  contributions/w1/0001-fix-station-free-allocation.patch
+969235cd600009525392b3e8b02e8e70c8be8507140400f39d3f8ecb2958df4f  contributions/w1/0002-fix-early-tx-drop-tid.patch
+f17c9cf1fabb0ce99098f7345b2c0fc69e1ec570d10c4c001f09e2c8f987815b  contributions/w1/verify.py
+738b43ad76037ac3af97c859611af619d45bfc327325a30b5256d9921311ffdc  driver/w1/w1-aml-v1.8.3.3-linux6.18-tvbox.patch
+e0037924809692eb43ef6c9e0b0679d3732c89f1cac8de53ae66fb6b371f5f1b  driver/s4-cpuclk/s4-cpuclk.c
+6dabfbc07d1a0e15be18e1490d9f0a2cd04b835d224f171a42ec930f182fe1af  driver/s4-cpuclk/Makefile
+7c2f05e554e31ee0b4d55d57e0f0a73ba48e3999d4057c114ae0eb892240dbbc  dtb/tvbox-cpufreq.dts
+e02f31675d8de8af4f9b24e54d3dc324f853f68159b9fca83580c5f458f861f4  dtb/tvbox-emmc200.dts
