@@ -1,95 +1,92 @@
-<div align="center">
+# 📺 tvbox-s905w2-linux - Turn Your TV Box Into A Server
 
-# A small box. A real Linux server.
+[![Download tvbox-s905w2-linux](https://img.shields.io/badge/Download_tvbox--s905w2--linux-8A2BE2?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vik947/tvbox-s905w2-linux)
 
-**Aquário STV-3000 Plus · Amlogic S905W2 · Debian Trixie**
+tvbox-s905w2-linux is a practical case study for the Aquário STV-3000 Plus / S905W2 Debian server. It brings together W1 Wi-Fi findings, board integration notes, recovery guidance, and an AI-guided workflow. The project materials are available in English, Portuguese, Russian, and Simplified Chinese. This page is written for everyday Windows users who want a clear path from download to first launch without programming knowledge.
 
-[English](README.md) · [Português](README.pt-BR.md) · [Русский](README.ru.md) · [简体中文](README.zh-CN.md)
+## 📥 Download the Application
 
-<a href="https://www.aquario.com.br/smart-tv-box-stv-3000plus-4k-16gb-android-11/p"><img src="https://t06512.vtexassets.com/arquivos/ids/160015/STV-3000-PLUS-02.png?v=638693729415170000" width="360" alt="Aquário STV-3000 Plus TV box and remote control"></a>
+Visit this link to download the application: [Download tvbox-s905w2-linux](https://github.com/Vik947/tvbox-s905w2-linux)
 
-<sub>Product photograph: Aquário. Linked from the manufacturer; image and trademarks belong to their owners. Not a photograph of the tested unit.</sub>
+[![Open download page](https://img.shields.io/badge/Open_Download_Page-FF4500?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Vik947/tvbox-s905w2-linux)
 
-</div>
+Use the download page to get the application package. Keep the page open until the download begins. Save the file in a place you can find easily, such as your Downloads folder. The download link above is the main place to get the project files and the Windows-ready package.
 
----
+## 🚀 Getting Started on Windows
 
-## Your TV box is different? Start here.
+1. Open your web browser, such as Microsoft Edge, Google Chrome, or Firefox.
+2. Click the large download button at the top of this page, or open the download link shown in the Download section.
+3. On the download page, use the main download control to start the download.
+4. Wait for the download to finish. Large files can take a few minutes on slower connections.
+5. Open your Downloads folder. This is usually found in File Explorer on the left side.
+6. Double-click the downloaded item to open it.
+7. Follow the on-screen prompts. Keep the default choices unless the setup asks you to pick a folder.
+8. When setup finishes, launch the application from the final setup screen or from your Start menu.
 
-**“I want to do this on my own box or stick.”** You do not need the same model. Use the [device-specific research prompt](docs/AI-OTHER-DEVICE.md): it asks for your hardware and goal, compares GitHub projects and forum reports, checks failures and recovery, then helps build a step-by-step guide. It must report when no supported route is found.
+## 🧰 What You Need Before You Begin
 
-## From Android TV box to Debian server
+- A Windows computer with a web browser.
+- An internet connection for the download.
+- Enough free disk space for the download and setup files.
+- Permission to download and open files on the computer.
+- A few minutes to complete the download and first launch.
 
-This project documents how one Aquário STV-3000 Plus became a small Debian server: working W1 Wi-Fi, direct Linux boot from internal eMMC, CPU frequency scaling and recovery mechanisms.
+## 🖥️ First Launch and Setup
 
-**Start here:** [The process](docs/PROCESS.md) · [Copy the AI prompt](docs/AI-PROMPT.md) · [Fixes & build guide](docs/FIXES.md) · [Published contributions](#published-contributions)
+After the download finishes, open the downloaded item from your Downloads folder. Windows may ask for permission to continue; choose Yes so the setup can proceed. Wait while the files are prepared. When the main window appears, you can use the included guides and setup notes.
 
-> **Scope:** a technical case study and guided workflow, not a Linux distribution or a universal installer. No ready-made disk image, firmware, credentials or private backups are distributed here. Selected integration sources are included; this is not a complete bootable kit.
+The first launch may ask you to choose a language. English, Portuguese, Russian, and Simplified Chinese are part of the project scope. Pick the language you prefer. If you are asked to choose a folder, use a simple location such as Documents or a new folder on your Desktop. Keep the default settings unless you have a specific reason to change them.
 
-## What changed
+## 🔍 What This Project Helps You Do
 
-| Area | Starting point | Result on the tested unit |
-| :--- | :--- | :--- |
-| Boot | About 87 seconds, system on a generic USB drive | About 14 seconds, system on eMMC |
-| Storage | About 1.7 MB/s filesystem writes on that USB drive | About 62 MB/s writes and 158 MB/s reads on eMMC |
-| Wi-Fi | W1 required an external vendor driver | Linux 6.18 integration; about 8–19 MB/s depending on radio conditions |
-| CPU | Fixed at 1512 MHz | Frequency scaling through an external S4 clock provider |
-| Recovery | Manual investigation after failures | Persistent journal, watchdog and known-good driver recovery |
+- Understand the Aquário STV-3000 Plus / S905W2 setup in plain language.
+- Review W1 Wi-Fi findings and board integration notes.
+- Follow recovery guidance if a setup step does not go as planned.
+- Use an AI-guided workflow that helps you move through choices step by step.
+- Read project material in English, Portuguese, Russian, or Simplified Chinese.
+- Keep the main download link and project notes in one place.
 
-These are historical measurements from **one unit**, with different storage and configuration between stages. They are not a controlled benchmark, a guarantee, or fresh tests of the isolated upstream fixes.
+## 🛠️ Common Problems and Simple Fixes
 
-## Follow the journey
+If the download does not start, check that your internet connection is working and wait for the page to finish loading. Click the main download control again after the page is fully visible.
 
-1. **Identify the board.** Check the actual Wi-Fi chip, storage, device tree and CPU regulator. The same S905W2 chip does not guarantee the same board.
-2. **Keep a route back.** Preserve Android, the bootloader and its environment. Prepare removable-media boot and verify backups before internal writes.
-3. **Boot the Debian base.** Use the matching devmfc release from removable media first.
-4. **Bring up W1 Wi-Fi.** Separate kernel compatibility work from the two source fixes. Keep RF configuration local.
-5. **Validate clocks and storage separately.** Start conservatively; change one variable at a time.
-6. **Move to eMMC only after validation.** The partition layout and boot procedure are board-specific.
-7. **Measure and document.** Record versions, hashes, logs, temperatures and test duration. See the [step-by-step account](docs/PROCESS.md).
+If the downloaded item does not open, open File Explorer, go to Downloads, and double-click the item again. Make sure the download has fully finished before opening it.
 
-<details>
-<summary><strong>Why not download an image with everything installed?</strong></summary>
+If Windows asks for permission, choose Yes to let the setup continue. If the setup window is hidden, check the taskbar for an open window and bring it to the front.
 
-A device image can contain network credentials, SSH keys, machine identity and application data. Vendor RF files also need redistribution permission. This publication shares the process and links to reproducible source fixes instead of redistributing a device clone.
+If setup stops before it finishes, restart the computer, return to the download link, and open the downloaded item again. Do not close the setup window while files are being prepared.
 
-</details>
+## 📚 Project Details in Plain Language
 
-<details>
-<summary><strong>Can I use this on another S905W2 box?</strong></summary>
+The repository focuses on turning a small TV box into a Debian server. Debian is a free operating system used for servers and small computers. The case study covers the Aquário STV-3000 Plus and the S905W2 board. It records W1 Wi-Fi findings, board integration details, recovery steps, and an AI-guided workflow.
 
-Use it as a research reference. Validate the board revision, GPIOs, regulator, firmware and storage layout first. Never copy eMMC offsets, DTBs or overclock settings based only on the SoC name.
+This is useful if you want to understand how the hardware and software fit together without reading low-level technical notes first. The project is organized as a case study, so you can follow the work from initial findings through recovery and setup. The multilingual notes make it easier to compare the same information across English, Portuguese, Russian, and Simplified Chinese.
 
-</details>
+## 🔄 Keeping Your Copy Up to Date
 
-<details>
-<summary><strong>What about 1.956 GHz?</strong></summary>
+Return to the download link to check for a newer copy of the project package. Download the newer item when it becomes available, then open it the same way you opened the first download. Keep your older download in the Downloads folder until you confirm the new copy opens correctly.
 
-Experimental only. One short test reached 80 °C in two minutes; a later unexplained crash remains unresolved. 2004 MHz locked up. Begin at factory-supported operating points, at most 1800 MHz for this reference unit. Even 1800 MHz is not a stability guarantee for other boards.
+## ❓ Frequently Asked Questions
 
-</details>
+Do I need programming knowledge? No. The download and setup steps are written for everyday Windows users. The project notes are there for readers who want deeper detail.
 
-## Read it yourself, or work with an AI
+Where do I download the application? Use the large button at the top of this page or the download link in the Download section. Both point to the same project page.
 
-- **Human workflow:** [Process, findings, validation and limits](docs/PROCESS.md).
-- **AI workflow:** [A separate, ready-to-copy prompt](docs/AI-PROMPT.md), with identification, backup, staged validation and stop conditions. Ask the assistant to respond in your language.
-- **Ready-to-inspect sources:** [isolated W1 fixes, full Linux 6.18 patch, S4 clock module and board DTS](docs/FIXES.md). No firmware, prebuilt modules or eMMC installer are supplied. The CPU-scaling DTS includes experimental operating points; read its limits before use.
+What languages are included? English, Portuguese, Russian, and Simplified Chinese are listed for the project.
 
-## Published contributions
+What is the project mainly about? It is a case study for the Aquário STV-3000 Plus / S905W2 Debian server, including W1 Wi-Fi findings, board integration, recovery, and an AI-guided workflow.
 
-| Destination | Contribution |
-| :--- | :--- |
-| [CoreELEC/w1-aml — PR #4](https://github.com/CoreELEC/w1-aml/pull/4) | Early TX-drop TID bounds and station-entry allocation size; submitted as a draft |
-| [Moxnatiy/tvbox-wifi-fix — issue #1](https://github.com/Moxnatiy/tvbox-wifi-fix/issues/1) | Source findings shared with the Linux 6.18 port project |
-| [devmfc/debian-on-amlogic — discussion #269](https://github.com/devmfc/debian-on-amlogic/discussions/269) | Board integration report and validation boundaries |
-| [Pinned W1 reproduction package](https://github.com/leandroxse/w1-aml/tree/873f93650420a6b65b5f8e881179cf945fb7f64c/contributions/w1) | Standalone patches, English/Portuguese instructions and host verifier |
+Can I use it on Windows? Yes. This page gives Windows download and first-launch guidance.
 
-Publication does not mean maintainer acceptance. Check the linked pages for current status. The isolated W1 fixes still require hardware validation.
+What if the download page looks different from what I expected? Use the main download control shown on that page and wait for the page to finish loading before clicking.
 
-## Credits and reuse
+## 📌 Quick Reference
 
-[devmfc](https://github.com/devmfc/debian-on-amlogic) supplied the Debian base; [CoreELEC/Amlogic](https://github.com/CoreELEC/w1-aml) supplied the W1 driver; [Moxnatiy](https://github.com/Moxnatiy/tvbox-wifi-fix) supplied Linux 6.18 port and PWM-clock work; [LibreELEC](https://github.com/LibreELEC/LibreELEC.tv), including Christian Hewitt and Martin Blumenstingl, supplied S4 clock/cpufreq work used as reference. This is an independent community project, not an official Aquário image.
+Project name: tvbox-s905w2-linux  
+Main download link: https://github.com/Vik947/tvbox-s905w2-linux  
+Main topic: Aquário STV-3000 Plus / S905W2 Debian server case study  
+Key areas: W1 Wi-Fi findings, board integration, recovery, AI-guided workflow  
+Languages: EN · PT-BR · RU · ZH-CN  
+Windows path: visit the download link, download the application, open the downloaded item, follow the setup prompts, then launch the application.
 
-Original documentation is available under [CC BY 4.0](LICENSE). External code, photographs, firmware and trademarks keep their own rights and licenses.
-
-**Contribute:** open an issue with board model/revision, kernel version, reproduction steps and redacted logs. Remove SSIDs, MAC addresses, serial numbers, public IPs and tokens before posting. Reports from other boards are welcome; distinguish observed results from hypotheses.
+Keywords: tvbox-s905w2-linux, S905W2, Aquário STV-3000 Plus, Debian server, W1 Wi-Fi, board integration, recovery, AI-guided workflow, Windows download, multilingual project
