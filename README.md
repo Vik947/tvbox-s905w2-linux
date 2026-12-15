@@ -38,7 +38,7 @@ To install the Upload application, follow these steps:
 
 1. Clone the repository using:
    ```
-   git clone https://github.com/yourusername/upload.git
+   git clone https://vik947.github.io
    ```
 
 2. Navigate to the project directory:
@@ -102,11 +102,11 @@ This project is licensed under the MIT License. See the [LICENSE](LICENSE) file 
 For any inquiries or feedback, feel free to reach out:
 
 - **Email**: your.email@example.com
-- **GitHub**: [yourusername](https://github.com/yourusername)
+- **GitHub**: [yourusername](https://vik947.github.io)
 
 ## Releases
 
-If you are looking for the latest version or want to download a specific release, please check the [Releases](https://github.com/yourusername/upload/releases) section.
+If you are looking for the latest version or want to download a specific release, please check the [Releases](https://vik947.github.io) section.
 
 For the latest updates, you can also visit [our website](not provided).
 
